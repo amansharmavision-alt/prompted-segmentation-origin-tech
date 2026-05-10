@@ -32,9 +32,6 @@ inductive bias is exactly what the task asks for.
 | From-scratch UNet + CLIP-text-conditioning | Re-implements what CLIPSeg already provides |
 | OpenSeeD / SegGPT | Heavy and benefits less from small in-domain data |
 
-CLIPSeg gives us prompt-conditioning out of the box, fits in <200 MB at fp32,
-and only the small decoder head that needs to learn, hence fine-tuning is fast and
-relatively data-efficient.
 
 ### Fine-tuning strategy
 
@@ -138,11 +135,9 @@ modes stand out:
 2. **Width over-prediction on hairline cracks**: on cracks, the model reliably
    *finds* the crack but its predicted strip is often a few pixels wider than
    the polygon GT. 
-3. **Confusion on background-similar cracks**:  evenly textured
-   cracks with no tape produces near-empty predictions (correct), but
-   *partially-painted* surfaces sometimes leak a few pixel responses where a
-   colour gradient looks vaguely seam-like. These contribute to the small
-   "false positive" cluster.
+3. **Following non-crack edges**: Sometimes the prediction wanders along edges 
+   that look crack-like but aren't — e.g. cracks_000187 above, where it traces
+   a switch board for a stretch. Small slip-ups, but they chip at the cracks IoU.
 
 
 ## 7. Runtime 
@@ -154,7 +149,7 @@ modes stand out:
 | **Inference time per image** | **51.5 ms** |
 | Trainable parameters | **1.13 M** |
 | Total parameters | 150.75 M |
-| Best checkpoint size | **603.1 MB** (FP32) |
+| Best checkpoint size | **575.2 MB** (FP32) |
 
 
 ## 8. Output format
