@@ -136,7 +136,7 @@ modes stand out:
    *finds* the crack but its predicted strip is often a few pixels wider than
    the polygon GT. 
 3. **Following non-crack edges**: Sometimes the prediction wanders along edges 
-   that look crack-like but aren't — e.g. cracks_000187 above, where it traces
+   that look crack-like but aren't e.g. cracks_000187 above, where it traces
    a switch board for a stretch. Small slip-ups, but they chip at the cracks IoU.
 
 
